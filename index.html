@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardistry videos</title>
+<meta name="description" content="My cardistry practice videos, one per trick.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens from the Zimou design system: Dark base, blue main, orange pop. */
+:root {
+  --bg: #0e1015; --surface: #161922; --surface-sunken: #0a0c10;
+  --line: #2a2f3a; --line-strong: #5f687a;
+  --ink: #e8e9ee; --ink-muted: #9ba1ae; --ink-faint: #838a9a;
+  --primary: #93b7fd; --primary-hover: #bfd5fe; --primary-soft: #141d4f; --on-primary: #0e1015;
+  --main-400: #6090fa; --main-600: #2550eb; --main-900: #1e318a;
+  --text-gradient-from: #bfd5fe; --text-gradient-to: #6090fa;
+  --pop: #ff7a1a; --on-pop: #0e1015; --pop-ink: #ff9a4d; --danger: #f87171;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
+  --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 10px;
+  --serif: "Newsreader", "Source Serif 4", Georgia, serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/26px var(--sans); }
+a { color: var(--primary); }
+a:hover { color: var(--primary-hover); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-4); }
+@media (min-width: 640px) { .wrap { padding: 0 var(--space-6); } }
+
+/* Hero */
+.hero { display: grid; gap: var(--space-8); align-items: center; padding: var(--space-12) 0 var(--space-8); }
+@media (min-width: 760px) { .hero { grid-template-columns: 1.2fr 1fr; padding: var(--space-16) 0 var(--space-12); } }
+.label { font: 500 12px/16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+h1 { font: 500 48px/52px var(--serif); letter-spacing: -0.02em; margin: var(--space-2) 0 var(--space-4);
+  background: linear-gradient(90deg, var(--text-gradient-from), var(--text-gradient-to));
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lede { color: var(--ink-muted); max-width: 46ch; margin: 0 0 var(--space-6); }
+.stat { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.stat b { font: 500 32px/40px var(--mono); color: var(--pop-ink); }
+.fan { width: 100%; max-width: 360px; justify-self: center; }
+.fan-spin { transform-origin: 200px 270px; animation: sway 20s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-5deg); } to { transform: rotate(5deg); } }
+
+/* Controls */
+.controls { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.search { flex: 1 1 220px; min-width: 0; }
+.search input { width: 100%; font: 400 14px/22px var(--sans); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: var(--space-2) var(--space-3); }
+.search input::placeholder { color: var(--ink-faint); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip { font: 500 14px/22px var(--sans); color: var(--ink); background: transparent; cursor: pointer;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: var(--space-1) var(--space-3);
+  transition: background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out; }
+.chip:hover { border-color: var(--primary); }
+.chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+
+/* Grid */
+.grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding: var(--space-4) 0 var(--space-12); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
+.card video { width: 100%; aspect-ratio: 16 / 9; background: var(--surface-sunken); object-fit: contain; display: block; }
+.card-body { padding: var(--space-4); display: grid; gap: var(--space-1); }
+.card h3 { font: 600 18px/26px var(--sans); margin: 0; }
+.meta { font: 400 14px/22px var(--mono); color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
+.badge { font: 500 12px/16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--pop); color: var(--on-pop);
+  border-radius: var(--radius-sm); padding: var(--space-1) 6px; }
+
+/* States */
+.state { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-6); margin: var(--space-4) 0 var(--space-12); max-width: 720px; }
+.state h2 { font: 500 24px/32px var(--serif); margin: 0 0 var(--space-2); }
+.state p { margin: 0 0 var(--space-2); color: var(--ink-muted); }
+.state code { font: 400 14px/22px var(--mono); background: var(--surface-sunken); border-radius: var(--radius-sm); padding: 1px 6px; color: var(--ink); }
+.state.error h2 { color: var(--danger); }
+
+footer { border-top: 1px solid var(--line); padding: var(--space-6) 0 var(--space-12); font-size: 14px; line-height: 22px; color: var(--ink-faint); }
+
+@media (prefers-reduced-motion: reduce) { .fan-spin { animation: none; } .chip { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="label">Practice videos</div>
+      <h1>Cardistry videos</h1>
+      <p class="lede">One video per trick, from basic grips to the full routine. Pick a category or search by name.</p>
+      <div class="stat" aria-live="polite"><b id="count">0</b><span class="label">videos</span></div>
+    </div>
+    <!-- Slow, decorative fan of cards. It stops under reduced motion. -->
+    <svg class="fan" viewBox="0 0 400 320" role="img" aria-label="A fan of playing cards">
+      <g class="fan-spin">
+        <g transform="translate(200 270)">
+          <g transform="rotate(-48)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#161922" stroke="#5f687a" stroke-width="2"/></g>
+          <g transform="rotate(-32)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#161922" stroke="#5f687a" stroke-width="2"/></g>
+          <g transform="rotate(-16)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#161922" stroke="#5f687a" stroke-width="2"/></g>
+          <g transform="rotate(0)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#2550eb" stroke="#93b7fd" stroke-width="2"/>
+            <path d="M0 -150 L12 -125 L0 -100 L-12 -125 Z" fill="#ff7a1a"/></g>
+          <g transform="rotate(16)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#161922" stroke="#5f687a" stroke-width="2"/></g>
+          <g transform="rotate(32)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#161922" stroke="#5f687a" stroke-width="2"/></g>
+          <g transform="rotate(48)"><rect x="-45" y="-190" width="90" height="130" rx="8" fill="#161922" stroke="#5f687a" stroke-width="2"/></g>
+        </g>
+      </g>
+    </svg>
+  </header>
+
+  <section class="controls" aria-label="Filter videos">
+    <div class="search"><input id="q" type="search" placeholder="Search tricks" aria-label="Search tricks"></div>
+    <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  </section>
+
+  <main>
+    <div id="status"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>Made by Zimou Z</footer>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function () {
+  var all = [], category = "All", query = "";
+  var grid = document.getElementById("grid");
+  var chips = document.getElementById("chips");
+  var status = document.getElementById("status");
+  var count = document.getElementById("count");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+
+  function showState(kind, title, lines) {
+    status.innerHTML = "";
+    var box = el("div", "state" + (kind === "error" ? " error" : ""));
+    box.appendChild(el("h2", "", title));
+    lines.forEach(function (l) {
+      var p = el("p");
+      p.innerHTML = l;
+      box.appendChild(p);
+    });
+    status.appendChild(box);
+  }
+
+  function isNew(date) {
+    if (!date) return false;
+    var days = (Date.now() - new Date(date + "T12:00:00").getTime()) / 86400000;
+    return days >= 0 && days <= 14;
+  }
+
+  function prettyDate(d) {
+    return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function render() {
+    grid.innerHTML = "";
+    var q = query.trim().toLowerCase();
+    var shown = all.filter(function (v) {
+      return (category === "All" || v.category === category) &&
+        (!q || v.title.toLowerCase().indexOf(q) !== -1);
+    });
+    shown.forEach(function (v) {
+      var card = el("article", "card");
+      var video = document.createElement("video");
+      video.controls = true;
+      video.preload = "metadata";
+      video.playsInline = true;
+      video.setAttribute("aria-label", v.title);
+      video.src = v.path.split("/").map(encodeURIComponent).join("/") + "#t=0.1";
+      card.appendChild(video);
+
+      var body = el("div", "card-body");
+      body.appendChild(el("h3", "", v.title));
+      var meta = el("div", "meta");
+      meta.appendChild(el("span", "", v.category));
+      if (v.date) meta.appendChild(el("span", "", prettyDate(v.date)));
+      var size = formatSize(v.size);
+      if (size) meta.appendChild(el("span", "", size));
+      if (isNew(v.date)) meta.appendChild(el("span", "badge", "New"));
+      body.appendChild(meta);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+    count.textContent = shown.length;
+    if (all.length && !shown.length) {
+      showState("info", "No matches", ["Try a different word or choose another category."]);
+    } else if (all.length) {
+      status.innerHTML = "";
+    }
+  }
+
+  function buildChips() {
+    var cats = ["All"];
+    all.forEach(function (v) { if (cats.indexOf(v.category) === -1) cats.push(v.category); });
+    chips.innerHTML = "";
+    if (cats.length <= 2) return;
+    cats.forEach(function (c) {
+      var b = el("button", "chip", c);
+      b.type = "button";
+      b.setAttribute("aria-pressed", c === category ? "true" : "false");
+      b.addEventListener("click", function () {
+        category = c;
+        Array.prototype.forEach.call(chips.children, function (x) {
+          x.setAttribute("aria-pressed", x.textContent === c ? "true" : "false");
+        });
+        render();
+      });
+      chips.appendChild(b);
+    });
+  }
+
+  document.getElementById("q").addEventListener("input", function (e) {
+    query = e.target.value;
+    render();
+  });
+
+  loadVideos().then(function (videos) {
+    all = videos;
+    buildChips();
+    if (!all.length) {
+      count.textContent = "0";
+      showState("info", "No videos yet", [
+        "Add a video file to the <code>videos</code> folder in your repository, then refresh this page in about a minute."
+      ]);
+      return;
+    }
+    render();
+  }).catch(function (err) {
+    var m = err && err.message;
+    if (m === "setup") {
+      showState("error", "Set your repository name", [
+        "This page finds videos through GitHub, but it is not running on a <code>github.io</code> address.",
+        "Open <code>app.js</code> and fill in <code>owner</code> and <code>repo</code> at the top."
+      ]);
+    } else if (m === "limit") {
+      showState("error", "GitHub is limiting requests", ["Wait a few minutes and refresh the page."]);
+    } else {
+      showState("error", "Could not read the repository", [
+        "The repository must be public and the <code>videos</code> folder must exist on the <code>main</code> branch."
+      ]);
+    }
+  });
+})();
+</script>
+</body>
+</html>
