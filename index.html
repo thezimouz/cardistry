@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cardistry videos</title>
-<meta name="description" content="My cardistry practice videos, one per trick.">
+<title>Cardistry moves</title>
+<meta name="description" content="13 cardistry moves from basic grips to a finishing shuffle, with tips and common mistakes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -63,12 +63,32 @@ h1 { font: 500 48px/52px var(--serif); letter-spacing: -0.02em; margin: var(--sp
 /* Grid */
 .grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); padding: var(--space-4) 0 var(--space-12); }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; }
-.card video { width: 100%; aspect-ratio: 16 / 9; background: var(--surface-sunken); object-fit: contain; display: block; }
+.slot { width: 100%; aspect-ratio: 16 / 9; background: var(--surface-sunken); border-bottom: 1px solid var(--line); }
 .card-body { padding: var(--space-4); display: grid; gap: var(--space-1); }
 .card h3 { font: 600 18px/26px var(--sans); margin: 0; }
 .meta { font: 400 14px/22px var(--mono); color: var(--ink-muted); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); align-items: center; }
 .badge { font: 500 12px/16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: var(--pop); color: var(--on-pop);
   border-radius: var(--radius-sm); padding: var(--space-1) 6px; }
+
+/* Stage headings, notes */
+.stage { padding-top: var(--space-6); }
+.stage h2 { font: 500 28px/36px var(--serif); margin: 0; }
+.stage .sub { margin: 0; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+.num { font: 500 14px/22px var(--mono); color: var(--pop-ink); }
+.tip { margin: var(--space-2) 0 0; }
+.notes-h { font: 500 12px/16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); margin: var(--space-3) 0 var(--space-1); }
+.notes { margin: 0; padding-left: 18px; color: var(--ink-muted); font-size: 14px; line-height: 22px; }
+.notes li { margin: 2px 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-6); margin: var(--space-4) 0; }
+.panel h2 { font: 500 28px/36px var(--serif); margin: 0 0 var(--space-3); }
+.panel .notes { color: var(--ink); font-size: 16px; line-height: 26px; }
+.two { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.plan li { display: grid; grid-template-columns: 28px 1fr; gap: var(--space-3); }
+.plan .n { font: 500 14px/26px var(--mono); color: var(--pop-ink); }
+.plan b { font-weight: 600; }
+.plan span { color: var(--ink-muted); font-size: 14px; line-height: 22px; display: block; }
+.showcase-slot { aspect-ratio: 16 / 9; background: var(--surface-sunken); border: 1px solid var(--line); border-radius: var(--radius-md); margin-top: var(--space-4); }
 
 /* States */
 .state { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-lg); padding: var(--space-6); margin: var(--space-4) 0 var(--space-12); max-width: 720px; }
@@ -86,10 +106,10 @@ footer { border-top: 1px solid var(--line); padding: var(--space-6) 0 var(--spac
 <div class="wrap">
   <header class="hero">
     <div>
-      <div class="label">Practice videos</div>
-      <h1>Cardistry videos</h1>
-      <p class="lede">One video per trick, from basic grips to the full routine. Pick a category or search by name.</p>
-      <div class="stat" aria-live="polite"><b id="count">0</b><span class="label">videos</span></div>
+      <div class="label">Beginner guide</div>
+      <h1>Cardistry moves</h1>
+      <p class="lede">13 moves, from holding the deck to the finishing shuffle, in the order I learned them. Each one has a tip and the mistakes to watch for.</p>
+      <div class="stat" aria-live="polite"><b id="count">13</b><span class="label">moves</span></div>
     </div>
     <!-- Slow, decorative fan of cards. It stops under reduced motion. -->
     <svg class="fan" viewBox="0 0 400 320" role="img" aria-label="A fan of playing cards">
@@ -108,27 +128,114 @@ footer { border-top: 1px solid var(--line); padding: var(--space-6) 0 var(--spac
     </svg>
   </header>
 
-  <section class="controls" aria-label="Filter videos">
-    <div class="search"><input id="q" type="search" placeholder="Search tricks" aria-label="Search tricks"></div>
+  <section class="controls" aria-label="Filter moves">
+    <div class="search"><input id="q" type="search" placeholder="Search moves" aria-label="Search moves"></div>
     <div class="chips" id="chips" role="group" aria-label="Categories"></div>
   </section>
 
   <main>
+    <div id="moves"></div>
     <div id="status"></div>
-    <div class="grid" id="grid"></div>
+
+    <section class="panel" id="mistakes" aria-labelledby="mh">
+      <h2 id="mh">Common mistakes and tips</h2>
+      <div class="two">
+        <div>
+          <div class="notes-h">Mistakes I'd skip</div>
+          <ul class="notes">
+            <li>Going fast too early. Slow and clean first, speed comes on its own.</li>
+            <li>Squeezing the deck. If your hand hurts, the grip is wrong.</li>
+            <li>Learning a cut with the whole deck. Half a deck is easier to control.</li>
+            <li>Jumping to Sybil before Charlier and Swing feel boring.</li>
+            <li>Practising over a hard floor. Cards bend and drops are annoying. Sit on a bed.</li>
+            <li>Giving up on a move after one bad day. Come back tomorrow, it's usually better.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="notes-h">Tips</div>
+          <ul class="notes">
+            <li>15 to 25 min a day beats one long session on the weekend.</li>
+            <li>Film yourself. You see mistakes you can't feel.</li>
+            <li>Use a fresh deck for faro and fans, an old one is fine for the rest.</li>
+            <li>Break a move into steps and drill the hard step alone.</li>
+            <li>Square the deck between attempts.</li>
+            <li>Watch a tutorial, then try it without the video playing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="showcase" aria-labelledby="sh">
+      <h2 id="sh">Showcase plan</h2>
+      <p class="sub" style="color:var(--ink-muted);margin:0 0 var(--space-4)">30 to 60 seconds, 4 parts. Not finished yet. Two-handed cuts are grouped together so I don't keep switching hands.</p>
+      <ol class="plan">
+        <li><span class="n">1</span><div><b>Opening fan</b><span>Thumb Fan, Pressure Fan</span></div></li>
+        <li><span class="n">2</span><div><b>Intro moves</b><span>Charlier Cut, Revolution Cut, Swing Cut, Molecule Cut</span></div></li>
+        <li><span class="n">3</span><div><b>Big flourish</b><span>Sybil Cut into Spring</span></div></li>
+        <li><span class="n">4</span><div><b>Simple close</b><span>Faro Shuffle, Waterfall Shuffle</span></div></li>
+      </ol>
+      <div class="showcase-slot" aria-hidden="true"></div>
+    </section>
   </main>
 
   <footer>Made by Zimou Z</footer>
 </div>
 
-<script src="app.js"></script>
 <script>
 (function () {
-  var all = [], category = "All", query = "";
-  var grid = document.getElementById("grid");
+  var STAGES = [
+    { id: "Intro", sub: "Grips and a first shuffle" },
+    { id: "Beginner", sub: "First cuts, fans and a flourish" },
+    { id: "Popular", sub: "The moves everyone asks about" },
+    { id: "Specialized", sub: "Cleaner, more precise shuffles" }
+  ];
+  var MOVES = [
+    { n: 1, name: "Mechanic's grip", stage: "Intro", type: "Grip",
+      tip: "Keep the deck squared and your hand relaxed.",
+      mistakes: ["Squeezing too hard, the deck can't move.", "Deck tilted, so the corners don't line up."] },
+    { n: 2, name: "Dealer's grip", stage: "Intro", type: "Grip",
+      tip: "Keep light pressure so cards can slide.",
+      mistakes: ["Too much pressure, cards stick.", "Thumb sitting too far back, so cards scrape it."] },
+    { n: 3, name: "Overhand Shuffle", stage: "Intro", type: "Shuffle",
+      tip: "Keep it slow, even and quiet at first.",
+      mistakes: ["Pulling big chunks instead of a few cards at a time.", "Rushing it, so cards slap and spray."] },
+    { n: 4, name: "Swing Cut", stage: "Beginner", type: "Two-handed cut",
+      tip: "Keep both packets squared and swing smoothly.",
+      mistakes: ["Packets not squared before the swing.", "Swinging from the arm. It's mostly the wrist."] },
+    { n: 5, name: "Charlier Cut", stage: "Beginner", type: "One-handed cut",
+      tip: "Practise with a half deck first, keep your thumb in the same spot.",
+      mistakes: ["Thumb moves around, so the packet drops.", "Trying the full deck on day one."] },
+    { n: 6, name: "Thumb Fan", stage: "Beginner", type: "Fan",
+      tip: "Sweep in one smooth arc with even pressure.",
+      mistakes: ["Stopping halfway, so there are gaps in the fan.", "Pressing harder on one end."] },
+    { n: 7, name: "Molecule Cut", stage: "Popular", type: "Two-handed cut",
+      tip: "Let the two packets rotate around each other slowly first.",
+      mistakes: ["Packets bump at the crossing.", "Speeding up before the rotation is smooth."] },
+    { n: 8, name: "Pressure Fan", stage: "Beginner", type: "Fan",
+      tip: "Light bend, keep the pivot in the thumb.",
+      mistakes: ["Bending the deck too much.", "Pivot slides, so the fan comes out lopsided."] },
+    { n: 9, name: "Spring", stage: "Beginner", type: "Flourish",
+      tip: "Bend the deck evenly and release slowly.",
+      mistakes: ["Bending too far and cards fly out.", "Letting go on one side only."] },
+    { n: 10, name: "Sybil Cut", stage: "Popular", type: "Two-handed cut",
+      tip: "Learn it step by step with fewer cards.",
+      mistakes: ["Skipping steps to go faster.", "Using the full deck before the steps are clean."] },
+    { n: 11, name: "Revolution Cut", stage: "Popular", type: "One-handed cut",
+      tip: "Build it on top of a solid Charlier.",
+      mistakes: ["Starting before the Charlier is steady.", "Losing the spin when the thumb lets go."] },
+    { n: 12, name: "Faro Shuffle", stage: "Specialized", type: "Shuffle",
+      tip: "Cut exactly in half and use a fresh deck.",
+      mistakes: ["Cut isn't even, so the corners catch.", "Pushing the weave too hard and bending cards."] },
+    { n: 13, name: "Waterfall Shuffle", stage: "Specialized", type: "Shuffle",
+      tip: "Bridge evenly and release slowly.",
+      mistakes: ["Uneven bridge, so the cascade is choppy.", "Hands too far apart."] }
+  ];
+
+  var stage = "All", query = "";
+  var root = document.getElementById("moves");
   var chips = document.getElementById("chips");
-  var status = document.getElementById("status");
   var count = document.getElementById("count");
+  var status = document.getElementById("status");
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -137,116 +244,73 @@ footer { border-top: 1px solid var(--line); padding: var(--space-6) 0 var(--spac
     return n;
   }
 
-  function showState(kind, title, lines) {
-    status.innerHTML = "";
-    var box = el("div", "state" + (kind === "error" ? " error" : ""));
-    box.appendChild(el("h2", "", title));
-    lines.forEach(function (l) {
-      var p = el("p");
-      p.innerHTML = l;
-      box.appendChild(p);
-    });
-    status.appendChild(box);
-  }
-
-  function isNew(date) {
-    if (!date) return false;
-    var days = (Date.now() - new Date(date + "T12:00:00").getTime()) / 86400000;
-    return days >= 0 && days <= 14;
-  }
-
-  function prettyDate(d) {
-    return new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  function card(m) {
+    var c = el("article", "card");
+    var slot = el("div", "slot");
+    slot.setAttribute("aria-hidden", "true");
+    c.appendChild(slot);
+    var b = el("div", "card-body");
+    b.appendChild(el("div", "num", "#" + m.n));
+    b.appendChild(el("h3", "", m.name));
+    b.appendChild(el("div", "meta", m.type));
+    b.appendChild(el("p", "tip", m.tip));
+    b.appendChild(el("div", "notes-h", "Common mistakes"));
+    var ul = el("ul", "notes");
+    m.mistakes.forEach(function (t) { ul.appendChild(el("li", "", t)); });
+    b.appendChild(ul);
+    c.appendChild(b);
+    return c;
   }
 
   function render() {
-    grid.innerHTML = "";
+    root.innerHTML = "";
     var q = query.trim().toLowerCase();
-    var shown = all.filter(function (v) {
-      return (category === "All" || v.category === category) &&
-        (!q || v.title.toLowerCase().indexOf(q) !== -1);
+    var shown = 0;
+    STAGES.forEach(function (st) {
+      if (stage !== "All" && stage !== st.id) return;
+      var list = MOVES.filter(function (m) {
+        return m.stage === st.id && (!q || (m.name + " " + m.type).toLowerCase().indexOf(q) !== -1);
+      });
+      if (!list.length) return;
+      shown += list.length;
+      var sec = el("section", "stage");
+      sec.appendChild(el("h2", "", st.id));
+      sec.appendChild(el("p", "sub", st.sub));
+      var g = el("div", "grid");
+      list.forEach(function (m) { g.appendChild(card(m)); });
+      sec.appendChild(g);
+      root.appendChild(sec);
     });
-    shown.forEach(function (v) {
-      var card = el("article", "card");
-      var video = document.createElement("video");
-      video.controls = true;
-      video.preload = "metadata";
-      video.playsInline = true;
-      video.setAttribute("aria-label", v.title);
-      video.src = v.path.split("/").map(encodeURIComponent).join("/") + "#t=0.1";
-      card.appendChild(video);
-
-      var body = el("div", "card-body");
-      body.appendChild(el("h3", "", v.title));
-      var meta = el("div", "meta");
-      meta.appendChild(el("span", "", v.category));
-      if (v.date) meta.appendChild(el("span", "", prettyDate(v.date)));
-      var size = formatSize(v.size);
-      if (size) meta.appendChild(el("span", "", size));
-      if (isNew(v.date)) meta.appendChild(el("span", "badge", "New"));
-      body.appendChild(meta);
-      card.appendChild(body);
-      grid.appendChild(card);
-    });
-    count.textContent = shown.length;
-    if (all.length && !shown.length) {
-      showState("info", "No matches", ["Try a different word or choose another category."]);
-    } else if (all.length) {
-      status.innerHTML = "";
+    count.textContent = shown;
+    status.innerHTML = "";
+    if (!shown) {
+      var box = el("div", "state");
+      box.appendChild(el("h2", "", "No matches"));
+      box.appendChild(el("p", "", "Try a different word or another stage."));
+      status.appendChild(box);
     }
   }
 
-  function buildChips() {
-    var cats = ["All"];
-    all.forEach(function (v) { if (cats.indexOf(v.category) === -1) cats.push(v.category); });
-    chips.innerHTML = "";
-    if (cats.length <= 2) return;
-    cats.forEach(function (c) {
-      var b = el("button", "chip", c);
-      b.type = "button";
-      b.setAttribute("aria-pressed", c === category ? "true" : "false");
-      b.addEventListener("click", function () {
-        category = c;
-        Array.prototype.forEach.call(chips.children, function (x) {
-          x.setAttribute("aria-pressed", x.textContent === c ? "true" : "false");
-        });
-        render();
+  ["All"].concat(STAGES.map(function (s) { return s.id; })).forEach(function (name) {
+    var b = el("button", "chip", name);
+    b.type = "button";
+    b.setAttribute("aria-pressed", name === stage ? "true" : "false");
+    b.addEventListener("click", function () {
+      stage = name;
+      Array.prototype.forEach.call(chips.children, function (x) {
+        x.setAttribute("aria-pressed", x.textContent === name ? "true" : "false");
       });
-      chips.appendChild(b);
+      render();
     });
-  }
+    chips.appendChild(b);
+  });
 
   document.getElementById("q").addEventListener("input", function (e) {
     query = e.target.value;
     render();
   });
 
-  loadVideos().then(function (videos) {
-    all = videos;
-    buildChips();
-    if (!all.length) {
-      count.textContent = "0";
-      showState("info", "No videos yet", [
-        "Add a video file to the <code>videos</code> folder in your repository, then refresh this page in about a minute."
-      ]);
-      return;
-    }
-    render();
-  }).catch(function (err) {
-    var m = err && err.message;
-    if (m === "setup") {
-      showState("error", "Set your repository name", [
-        "This page finds videos through GitHub, but it is not running on a <code>github.io</code> address.",
-        "Open <code>app.js</code> and fill in <code>owner</code> and <code>repo</code> at the top."
-      ]);
-    } else if (m === "limit") {
-      showState("error", "GitHub is limiting requests", ["Wait a few minutes and refresh the page."]);
-    } else {
-      showState("error", "Could not read the repository", [
-        "The repository must be public and the <code>videos</code> folder must exist on the <code>main</code> branch."
-      ]);
-    }
-  });
+  render();
 })();
 </script>
 </body>
